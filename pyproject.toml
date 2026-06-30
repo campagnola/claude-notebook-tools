@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "notebook-tools-mcp"
+version = "0.1.0"
+description = "MCP server exposing Jupyter notebook read/edit tools for Claude Code"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["mcp[cli]"]
+
+[project.scripts]
+notebook-tools-mcp = "notebook_tools_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/notebook_tools_mcp"]
