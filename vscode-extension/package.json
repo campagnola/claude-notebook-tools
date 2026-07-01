@@ -1,0 +1,26 @@
+{
+  "name": "nbtools-ide-bridge",
+  "displayName": "nbtools IDE Bridge",
+  "description": "Lets the notebook-tools MCP apply edits to live notebooks open in VS Code (instead of writing to disk behind the editor's back), with a per-cell unsaved-edit guard.",
+  "version": "0.1.0",
+  "publisher": "luke",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "nbtoolsBridge.showStatus",
+        "title": "nbtools Bridge: Show Status"
+      }
+    ]
+  }
+}
