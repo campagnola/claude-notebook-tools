@@ -44,42 +44,40 @@ document** through the VS Code API instead of touching disk:
 When no bridge has the notebook open, the tools fall back to writing disk and
 say so in their return string (with a reminder to reload if the file is open
 elsewhere). `nb_ide_status` reports connectivity. See
-[`vscode-extension/README.md`](vscode-extension/README.md) for how it works,
-the HTTP protocol, and install instructions.
+[`vscode-extension/README.md`](vscode-extension/README.md) for the HTTP
+protocol and internal design.
 
-## Installation
+## Setup
+
+### Step 1 — Register with Claude Code
+
+`uvx` runs the package in an auto-managed isolated environment with no separate
+install step. Register the server globally (all projects) with:
 
 ```bash
-pip install notebook-tools-mcp
-# or
-uv tool install notebook-tools-mcp
+claude mcp add notebook-tools -s user -- uvx notebook-tools-mcp
 ```
 
-## Claude Code setup
+Omit `-s user` to register for the current project only. Verify it's reachable:
 
-Add to `~/.claude/.claude.json` (global) or `.claude.json` (project):
-
-```json
-{
-  "mcpServers": {
-    "notebook-tools": {
-      "type": "stdio",
-      "command": "uvx",
-      "args": ["notebook-tools-mcp"]
-    }
-  }
-}
+```bash
+claude mcp get notebook-tools
 ```
 
-Or if installed in a specific environment:
+### Step 2 — Install the VS Code extension (optional)
 
-```json
-{
-  "mcpServers": {
-    "notebook-tools": {
-      "type": "stdio",
-      "command": "notebook-tools-mcp"
-    }
-  }
-}
+The **nbtools IDE Bridge** extension lets the MCP server read and write
+notebooks that are open in VS Code without touching disk. See
+[VS Code IDE bridge](#vs-code-ide-bridge-optional) above for why this matters.
+
+A pre-built `nbtools-ide-bridge-*.vsix` is included in this repo. Install it:
+
+```bash
+code --install-extension /path/to/notebook-tools-mcp/nbtools-ide-bridge-0.1.0.vsix
 ```
+
+Alternatively, from within VS Code: **Extensions** panel → **...** (More Actions)
+→ **Install from VSIX…** → select the file.
+
+After installation, run **Developer: Reload Window** from the command palette. A
+`notebook ↔ :<port>` item in the status bar confirms the bridge is running.
